@@ -38,7 +38,6 @@ __pycache__/
 *.bak
 *.log
 *.tmp
-.tmp/
 work/
 
 ## Codex

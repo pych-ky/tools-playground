@@ -50,20 +50,20 @@ emit_if_matches() {
 # コメント以外の奇数個の行末 \ を行継続として結合
 join_line_continuations() {
   local text="$1" line
+  if [[ $text != *$'\\\n'* ]]; then
+    printf '%s' "$text"
+    return
+  fi
+
   local odd_trailing_backslashes='(^|[^\\])(\\\\)*\\$'
   local comment_start="(^|[[:blank:]$OPERATOR_CHARS])#"
-
-  if [[ $text == *$'\\\n'* ]]; then
-    while IFS= read -r line || [[ -n "$line" ]]; do
-      if [[ $line =~ $odd_trailing_backslashes && ! $line =~ $comment_start ]]; then
-        printf '%s' "${line%\\}"
-      else
-        printf '%s\n' "$line"
-      fi || return 1
-    done <<<"$text" || return 1
-  else
-    printf '%s' "$text"
-  fi
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    if [[ $line =~ $odd_trailing_backslashes && ! $line =~ $comment_start ]]; then
+      printf '%s' "${line%\\}"
+    else
+      printf '%s\n' "$line"
+    fi || return 1
+  done <<<"$text" || return 1
 }
 
 # echo・git commit の引用内演算子をマスク
@@ -155,4 +155,4 @@ main() {
   print_block_json "$command" "$reasons" || return 2
 }
 
-main "$@"
+main
