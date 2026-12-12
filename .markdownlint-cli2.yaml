@@ -1,0 +1,5 @@
+# Markdown 検証設定
+
+config:
+  # 行長制限
+  MD013: false

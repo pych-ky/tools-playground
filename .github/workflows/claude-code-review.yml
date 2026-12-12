@@ -1,0 +1,44 @@
+# Claude Code の PR レビュー
+
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+permissions: {}
+
+jobs:
+  claude-review:
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'claude-review') &&
+      (github.event.action == 'synchronize' || github.event.label.name == 'claude-review')
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Load shared agent rules
+        run: |
+          curl -fsSL --create-dirs -o ../dotfiles/.config/agents/AGENTS.md \
+            https://raw.githubusercontent.com/pych-ky/dotfiles/main/.config/agents/AGENTS.md
+      - uses: anthropics/claude-code-action@v1.0.297
+        with:
+          github_token: ${{ github.token }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            コード品質・推奨慣行・不具合・性能・セキュリティ・テスト範囲をレビュー。
+            指摘は日本語で GitHub コメントにのみ投稿し、メッセージには返さない。
+            - 全体: `gh pr comment`
+            - 行別: `mcp__github_inline_comment__create_inline_comment` (`confirmed: true`)
+          # auto mode では許可外の操作も審査次第で実行されるため、従来の権限モードに固定する
+          claude_args: |
+            --permission-mode default
+            --allowedTools "Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),mcp__github_inline_comment__create_inline_comment"

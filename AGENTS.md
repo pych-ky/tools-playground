@@ -1,0 +1,1 @@
+../dotfiles/.config/agents/AGENTS.md
