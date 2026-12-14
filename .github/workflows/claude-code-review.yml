@@ -24,8 +24,11 @@ jobs:
           persist-credentials: false
       - name: Load shared agent rules
         run: |
-          curl -fsSL --create-dirs -o ../dotfiles/.config/agents/AGENTS.md \
-            https://raw.githubusercontent.com/pych-ky/dotfiles/main/.config/agents/AGENTS.md
+          git clone --depth 1 --branch main https://github.com/pych-ky/dotfiles.git "$RUNNER_TEMP/dotfiles"
+          mkdir -p ~/.config ~/.claude
+          ln -s "$RUNNER_TEMP/dotfiles/.config/agents" ~/.config/agents
+          ln -s ~/.config/agents/AGENTS.md ~/.claude/CLAUDE.md
+          test -f ~/.claude/CLAUDE.md
       - uses: anthropics/claude-code-action@v1.0.297
         with:
           github_token: ${{ github.token }}

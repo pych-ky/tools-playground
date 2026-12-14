@@ -49,7 +49,6 @@ etc/codex/tmp/
 ## Claude Code
 
 .claude/*
-!.claude/CLAUDE.md
 !.claude/hooks/
 !.claude/settings.json
 
