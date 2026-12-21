@@ -29,7 +29,7 @@ jobs:
           ln -s "$RUNNER_TEMP/dotfiles/.config/agents" ~/.config/agents
           ln -s ~/.config/agents/AGENTS.md ~/.claude/CLAUDE.md
           test -f ~/.claude/CLAUDE.md
-      - uses: anthropics/claude-code-action@v1.0.297
+      - uses: anthropics/claude-code-action@v1.0.298
         with:
           github_token: ${{ github.token }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
