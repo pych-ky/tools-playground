@@ -3,7 +3,8 @@
 language: ja-JP
 reviews:
   profile: chill
-  request_changes_workflow: true
+  auto_approvals:
+    enabled: true
   auto_review:
     drafts: true
     base_branches:
@@ -15,6 +16,3 @@ knowledge_base:
     scope: local
   pull_requests:
     scope: local
-code_generation:
-  docstrings:
-    language: ja-JP

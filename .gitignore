@@ -14,7 +14,6 @@ secrets/
 .gnupg/
 .ssh/
 
-.aws/active-profile
 .aws/cli/
 .aws/config
 .aws/credentials
@@ -43,19 +42,12 @@ work/
 ## Codex
 
 .codex/config.toml
-etc/codex/memories/
-etc/codex/tmp/
 
 ## Claude Code
 
 .claude/*
 !.claude/hooks/
 !.claude/settings.json
-
-## Karabiner-Elements
-
-.config/karabiner/assets/
-.config/karabiner/automatic_backups/
 
 ## エディタ・OS メタデータ
 

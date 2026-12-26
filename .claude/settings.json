@@ -8,7 +8,8 @@
           {
             "type": "command",
             "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-bash-guard.sh",
-            "args": []
+            "args": [],
+            "onFailure": "block"
           }
         ]
       }
