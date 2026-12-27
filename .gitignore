@@ -39,15 +39,15 @@ __pycache__/
 *.tmp
 work/
 
-## Codex
-
-.codex/config.toml
-
 ## Claude Code
 
 .claude/*
 !.claude/hooks/
 !.claude/settings.json
+
+## Codex
+
+.codex/config.toml
 
 ## エディタ・OS メタデータ
 
