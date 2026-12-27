@@ -6,9 +6,9 @@ reviews:
   auto_approvals:
     enabled: true
   auto_review:
-    drafts: true
     base_branches:
       - .*
+    drafts: true
 knowledge_base:
   issues:
     scope: local

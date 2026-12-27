@@ -31,8 +31,8 @@ jobs:
           test -f ~/.claude/CLAUDE.md
       - uses: anthropics/claude-code-action@v1.0.298
         with:
-          github_token: ${{ github.token }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
@@ -44,4 +44,4 @@ jobs:
           # auto mode では許可外の操作も審査次第で実行されるため、従来の権限モードに固定する
           claude_args: |
             --permission-mode default
-            --allowedTools "Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),mcp__github_inline_comment__create_inline_comment"
+            --allowedTools "Bash(gh pr comment *),Bash(gh pr diff *),Bash(gh pr view *),mcp__github_inline_comment__create_inline_comment"
