@@ -39,7 +39,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           auth_header="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
-          git config --local "http.${GITHUB_SERVER_URL}/.extraheader" \
+          git config set --local "http.${GITHUB_SERVER_URL}/.extraheader" \
             "AUTHORIZATION: basic ${auth_header}"
       - uses: anthropics/claude-code-action@v1.0.298
         with:
@@ -54,6 +54,6 @@ jobs:
       - name: Remove Git credentials
         if: always()
         run: |
-          git config --local --unset-all \
+          git config unset --local --all \
             "http.${GITHUB_SERVER_URL}/.extraheader" || true
           git remote set-url origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
